@@ -592,12 +592,14 @@
 
             <div class="souls-spotlight">
                 <div class="visual-wrapper">
-                    <video src="videos/portfolioProject.mp4" loop muted playsinline poster="images/portfolioProject.png"></video>
+                    <img src="images/lastBlood.jpg" alt="LAST BLOOD のタイトル画面" />
                 </div>
                 <div>
                     <h3>LAST BLOOD: A War Alone</h3>
                     <p>
-                        AAA級の自然・景観表現を目指し開発した自作ゲームエンジンを用いて制作中のゲームです。PBR、地形・草木の描画、天候・時間変化、ポストエフェクト、各種エフェクトを高水準で統合。これら複数の重い描画処理を安定して動作させるため、カメラの視錐台カリングなど各要素へ徹底した最適化をしています。
+                        自作ゲームエンジン「FromSoheWare」で一人で制作している就職作品の TPS です。救助ヘリが来る 20 時まで、ゾンビと空から撃ってくる敵の中を生き残ります。時間は昼から夜へ進み、19 時からは雷雨になります。<br />
+                        焼夷弾で撃った草は燃え広がり、ゾンビを誘い込んで燃やせます。草むらで這ったり濃い霧に入ったりすると、敵に見つかりにくくなります。<br />
+                        草の延焼は GPU で計算し、その結果をダメージや隠れる判定にも使っています。ボリュメトリックフォグや大量の草木を描きながら、カリングなどの最適化で GPU 時間を約 6.4ms (開発 PC、PIX で計測) に収めています。
                     </p>
                     <ul class="actions">
                         <li><a href="https://youtu.be/YIhS2Ns7Ucc" target="_blank" rel="noopener" class="souls-btn">WATCH FULL VIDEO</a></li>
@@ -637,10 +639,26 @@
 
                 <div class="feature-card">
                     <div class="souls-video-frame">
+                        <img src="images/grassFire.jpg" alt="燃え広がる草原とゾンビ" />
+                    </div>
+                    <h3>GPU Grass Fire</h3>
+                    <p>草原を 1024×1024 のマスに分け、燃え広がりをコンピュートシェーダーで毎フレーム計算しています。風下ほど燃え広がり、雨で濡れると広がりにくくなります。結果を CPU へ読み戻し、炎のダメージや、焼けた草むらに隠れられない判定にも使っています。</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="souls-video-frame">
+                        <img src="images/fogInteraction.jpg" alt="プレイヤーの周りの霧が押しのけられている様子" />
+                    </div>
+                    <h3>Grass & Fog Interaction</h3>
+                    <p>プレイヤーや敵が通った所の草と霧を押しのける向きと強さを、コンピュートシェーダーで地図に書き込んでいます。跡はしばらく残ってから薄れるので、通った所の草が倒れたまま残り、霧がかき分けられます。</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="souls-video-frame">
                         <video src="videos/what_i_do_2.mp4" loop muted playsinline poster="images/work_03.png"></video>
                     </div>
                     <h3>Terrain</h3>
-                    <p>ハイトマップテクスチャを活用した地形生成で、極めて軽量かな衝突判定でリアルな起伏を構築しています。</p>
+                    <p>ハイトマップテクスチャを活用した地形生成で、軽量な衝突判定と組み合わせてリアルな起伏を構築しています。</p>
                 </div>
 
                 <div class="feature-card">
